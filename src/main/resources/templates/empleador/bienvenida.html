@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenida Empleador</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.15);
+            overflow: hidden;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
+            padding: 25px 20px;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ff8e8e 0%, #ff6b6b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3a6ea5 0%, #004e89 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #004e89 0%, #3a6ea5 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 78, 137, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+        }
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #6a9acf 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-info:hover {
+            background: linear-gradient(135deg, #6a9acf 0%, #17a2b8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(106, 154, 207, 0.3);
+        }
+        .card.h-100 {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .card.h-100:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .badge {
+            border-radius: 10px;
+            padding: 5px 10px;
+        }
+        .badge-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        }
+        .alert-info {
+            background: linear-gradient(135deg, #6a9acf 0%, #8a4fff 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+        .list-group-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        .list-group-item:hover {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header text-white text-center">
+            <h4 class="mb-0 fw-bold">Bienvenido Empleador</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h5 class="fw-bold" th:text="'Hola, ' + ${usuario.nombre}">Nombre del Empleador</h5>
+                    <p class="mb-1"><strong>Empresa:</strong> <span th:text="${usuario.empresa}">Nombre de la empresa</span></p>
+                    <p class="mb-1"><strong>Correo:</strong> <span th:text="${usuario.correo}">correo@empresa.com</span></p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a th:href="@{/auth/logout}" class="btn btn-danger">Cerrar Sesión</a>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Menú de opciones -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">📋 Mis Vacantes</h5>
+                            <p class="card-text text-muted">Gestiona las vacantes que has publicado</p>
+                            <a th:href="@{/empleador/vacantes}" class="btn btn-primary">Ver Mis Vacantes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">➕ Nueva Vacante</h5>
+                            <p class="card-text text-muted">Publica una nueva vacante de trabajo</p>
+                            <a th:href="@{/empleador/vacantes/nueva}" class="btn btn-success">Crear Vacante</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">📨 Solicitudes Recibidas</h5>
+                            <p class="card-text text-muted">Revisa y gestiona las solicitudes de los aspirantes</p>
+                            <a th:href="@{/solicitudes/empleador/solicitudes}" class="btn btn-info">
+                                Ver Solicitudes
+                                <span th:if="${solicitudesPendientes > 0}" class="badge badge-danger" th:text="${solicitudesPendientes}"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vacantes recientes -->
+            <div class="mt-4">
+                <h6 class="fw-bold">Vacantes Recientes</h6>
+                <div th:if="${vacantesRecientes != null && !vacantesRecientes.empty}" class="list-group">
+                    <a th:each="vacante : ${vacantesRecientes}"
+                       th:href="@{/empleador/vacantes}"
+                       class="list-group-item list-group-item-action">
+                        <strong th:text="${vacante.titulo}"></strong> -
+                        <span th:text="${vacante.ubicacionId}"></span> -
+                        <span th:text="${vacante.tipoTrabajo}"></span>
+                        <small class="text-muted d-block" th:text="'Estado: ' + ${vacante.estado}"></small>
+                    </a>
+                </div>
+                <div th:if="${vacantesRecientes == null || vacantesRecientes.empty}" class="alert alert-info mt-3">
+                    No tienes vacantes publicadas. <a th:href="@{/empleador/vacantes/nueva}" class="fw-bold">Crea tu primera vacante</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
